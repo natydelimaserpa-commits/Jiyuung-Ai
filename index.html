@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="A calm, focused AI chat workspace.">
+  <title>Jiyuung AI — Think out loud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" aria-label="Jiyuung AI home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>jiyuung<span class="brand-ai">.ai</span></span>
+        </a>
+        <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="new-chat-button" id="newChat"><span class="plus">＋</span> New chat <span class="shortcut">⌘ K</span></button>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-link active" id="chatsNav"><span class="nav-icon">▤</span> Chats</button>
+        <button class="nav-link" id="exploreNav"><span class="nav-icon sparkle-small">✳</span> Explore</button>
+      </nav>
+      <div class="history-heading"><span>RECENT</span><button class="icon-button tiny" id="clearHistory" title="Clear chat history" aria-label="Clear chat history">···</button></div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="upgrade-icon">✧</div><div><strong>Make it yours</strong><p>Connect an AI model to get started.</p><button id="setupModel">Set up a model <span>→</span></button></div></div>
+        <button class="profile-button" id="profileButton"><span class="avatar">J</span><span class="profile-copy"><strong>Guest</strong><small>Personal workspace</small></span><span class="profile-menu">···</span></button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button menu-button" id="openSidebar" aria-label="Open sidebar">☰</button><span class="mobile-brand">jiyuung<span>.ai</span></span><button class="model-pill" id="modelButton"><span class="status-dot"></span><span id="modelLabel">Choose a model</span><span class="chevron">⌄</span></button></div>
+        <div class="topbar-right"><button class="share-button" id="shareButton"><span>↗</span> Share</button><button class="icon-button settings-button" id="settingsButton" aria-label="Settings" title="Model settings">⚙</button></div>
+      </header>
+
+      <section class="conversation" id="conversation" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><div class="orb-core">✳</div><i class="orb-dot dot-one"></i><i class="orb-dot dot-two"></i><i class="orb-dot dot-three"></i></div>
+          <div class="eyebrow"><span></span> YOUR THOUGHT PARTNER</div>
+          <h1>Good ideas start<br>with <em>a conversation.</em></h1>
+          <p class="welcome-subtitle">What’s on your mind today?</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Help me plan a focused, productive week."><span class="suggestion-icon mint">◷</span><span><strong>Plan my week</strong><small>Make space for what matters</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Explain a complex idea simply: how do large language models work?"><span class="suggestion-icon lilac">✳</span><span><strong>Make it make sense</strong><small>Break down a big idea</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Give me three creative ideas for a project I could start this weekend."><span class="suggestion-icon peach">✎</span><span><strong>Get creative</strong><small>Find a fresh perspective</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me write a warm, clear email to follow up after a meeting."><span class="suggestion-icon blue">⌁</span><span><strong>Write something</strong><small>Get the words flowing</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Ask anything, or just start typing..." aria-label="Message"></textarea>
+          <div class="composer-toolbar"><div class="composer-tools"><button type="button" class="tool-button" id="attachButton" title="Attachments coming soon" aria-label="Add attachment">＋</button><span class="tool-divider"></span><button type="button" class="tool-button mode-button" id="modeButton"><span>✧</span> Think deeper <span class="chevron">⌄</span></button></div><div class="composer-actions"><span class="input-hint">↵ to send</span><button class="send-button" id="sendButton" aria-label="Send message" type="submit"><span>↑</span></button></div></div>
+        </form>
+        <p class="disclaimer">Jiyuung AI can make mistakes. Check important information.</p>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="backdrop"></div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close icon-button" id="closeSettings" aria-label="Close settings">×</button>
+      <div class="modal-mark">✧</div>
+      <div class="modal-eyebrow">A QUICK CONNECTION</div>
+      <h2 id="settingsTitle">Bring your own model.</h2>
+      <p class="modal-description">Connect an OpenAI-compatible API to start chatting. Your key stays in this browser session and is sent only to the API URL you choose.</p>
+      <form id="settingsForm">
+        <label for="apiUrl">API base URL</label><input id="apiUrl" type="url" placeholder="https://api.openai.com/v1" autocomplete="url">
+        <label for="apiKey">API key</label><div class="key-field"><input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"><button type="button" id="toggleKey" aria-label="Show API key">Show</button></div>
+        <label for="modelName">Model</label><input id="modelName" type="text" placeholder="gpt-4o-mini" autocomplete="off">
+        <div class="privacy-note"><span>♧</span><span>Credentials are kept in session storage and cleared when this tab session ends. Never enter a key on a shared device.</span></div>
+        <div class="modal-actions"><button type="button" class="text-button" id="disconnectModel">Disconnect</button><button type="submit" class="save-button">Save connection <span>→</span></button></div>
+      </form>
+      <p class="modal-footnote">Use a provider that allows browser requests (CORS). Your provider may charge for API usage.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
